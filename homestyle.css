@@ -1,0 +1,191 @@
+:root {
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --accent-blue: #0f172a;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --radius: 20px;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.04), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Minimalist Navbar */
+.navbar {
+    height: 80px;
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+}
+
+.nav-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    height: 40px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--accent-blue);
+}
+
+.nav-cta {
+    background: #f1f5f9;
+    padding: 8px 16px;
+    border-radius: 10px;
+}
+
+/* Page Layout */
+.page-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+/* Modern Card */
+.main-card {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 650px;
+    padding: 60px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+.card-header {
+    text-align: center;
+}
+
+.title-ar {
+    font-size: 1.5rem;
+    color: #059669; /* Emerald Green for the Republic title */
+    margin: 0 0 10px 0;
+}
+
+.title-en {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-top: 8px;
+}
+
+.spacer {
+    height: 1px;
+    background: #f1f5f9;
+    margin: 40px 0;
+}
+
+/* Bento Style Buttons */
+.action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.card-btn {
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    padding: 24px;
+    background: #fdfdfd;
+    border: 1.5px solid var(--border-color);
+    border-radius: 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-icon {
+    width: 45px;
+    height: 45px;
+    background: var(--accent-blue);
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    margin-right: 15px;
+    font-size: 0.8rem;
+}
+
+.btn-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    font-weight: 700;
+    color: var(--text-main);
+    font-size: 1rem;
+}
+
+.sub-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+/* Interactive States */
+.card-btn:hover {
+    border-color: var(--accent-blue);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+}
+
+.staff .btn-icon {
+    background: #10b981; /* Green for staff */
+}
+
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+    .action-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .main-card {
+        padding: 30px;
+    }
+}

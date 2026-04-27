@@ -1,0 +1,196 @@
+/* ===========================
+   APPLE DESIGN SYSTEM TOKENS
+=========================== */
+:root {
+    /* Light Mode (San Francisco Style) */
+    --bg-color:      #FBFBFD; /* Apple background */
+    --card-bg:       rgba(255, 255, 255, 0.8);
+    --text-main:     #1D1D1F; /* SF Pro Primary */
+    --text-sub:      #86868B; /* SF Pro Secondary */
+    --accent:        #0071E3; /* Apple Blue */
+    --accent-hover:  #0077ED;
+    --input-bg:      rgba(0, 0, 0, 0.02);
+    --input-border:  #D2D2D7;
+    --footer-border: #F5F5F7;
+    --glass-blur:    blur(20px);
+    
+    /* Sizing */
+    --radius-apple:  20px;
+    --radius-input:  12px;
+    --shadow-apple:  0 8px 30px rgba(0, 0, 0, 0.04);
+}
+
+/* Dark Mode (High Contrast) */
+[data-theme="dark"] {
+    --bg-color:      #000000;
+    --card-bg:       rgba(28, 28, 30, 0.7); /* SystemGray6 */
+    --text-main:     #F5F5F7;
+    --text-sub:      #A1A1A6;
+    --accent:        #0A84FF; /* iOS Dark Blue */
+    --input-bg:      rgba(255, 255, 255, 0.05);
+    --input-border:  #3A3A3C;
+    --footer-border: #2C2C2E;
+}
+
+/* ===========================
+   GLOBAL SETUP
+=========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.5s ease;
+}
+
+/* ===========================
+   THE LOGIN CARD
+=========================== */
+.login-card {
+    background: var(--card-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    border-radius: var(--radius-apple);
+    text-align: center;
+    box-shadow: var(--shadow-apple);
+    border: 1px solid var(--input-border);
+}
+
+.login-logo {
+    height: 48px;
+    width: auto;
+    margin-bottom: 24px;
+    /* If using a text logo: */
+    font-weight: 600;
+    font-size: 24px;
+    letter-spacing: -0.5px;
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: var(--text-sub);
+    margin-bottom: 32px;
+}
+
+/* ===========================
+   INPUTS & BUTTONS
+=========================== */
+.input-group {
+    text-align: left;
+    margin-bottom: 16px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-sub);
+    margin-bottom: 6px;
+    margin-left: 2px;
+}
+
+.input-group input {
+    width: 100%;
+    height: 44px; /* Standard iOS height */
+    padding: 0 14px;
+    border: 1px solid var(--input-border);
+    border-radius: var(--radius-input);
+    font-size: 17px; /* Prevents auto-zoom on iOS */
+    background: var(--input-bg);
+    color: var(--text-main);
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.input-group input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+}
+
+.login-btn {
+    width: 100%;
+    height: 44px;
+    border: none;
+    border-radius: var(--radius-input);
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: all 0.2s ease;
+}
+
+.login-btn:hover {
+    background: var(--accent-hover);
+    opacity: 0.95;
+}
+
+.login-btn:active {
+    transform: scale(0.98);
+}
+
+/* ===========================
+   THEME TOGGLE (APPLE STYLE)
+=========================== */
+.theme-toggle {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    background: var(--card-bg);
+    border: 1px solid var(--input-border);
+    backdrop-filter: var(--glass-blur);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+.login-footer {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--footer-border);
+}
+
+.login-footer a {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
